@@ -1,0 +1,21 @@
+{
+  "name": "irlshooter",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.0",
+    "typescript": "~5.9.3",
+    "vite": "8.2.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.0",
+    "@capacitor/core": "8.5.0",
+    "@mediapipe/tasks-vision": "^1.5.0"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071018" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>IRL Tag</title>
+</head>
+<body>
+  <video id="cam" autoplay playsinline muted></video>
+  <div id="cameraNote" role="status" aria-live="polite"></div>
+
+  <main id="lobby">
+    <section class="lobby-card">
+      <div class="brand-mark">IRL <span>／</span> TAG</div>
+      <h1>ВИРТУАЛЬНАЯ<br /><span>МЕТКА</span></h1>
+      <p class="lead">Сетевая игра 1 на 1 с камерой телефона. Видео остаётся только на устройстве.</p>
+
+      <label class="field-label" for="playerName">ТВОЁ ИМЯ</label>
+      <input id="playerName" class="text-field" maxlength="20" autocomplete="nickname" placeholder="Например, Alex" />
+
+      <button id="createBtn" class="primary-button" type="button">Создать комнату 1 на 1</button>
+      <div id="roomInfo" aria-live="polite"></div>
+
+      <div class="online-divider"><span>НАЙТИ КОМНАТУ</span></div>
+      <div class="search-row">
+        <input id="roomSearch" class="text-field" maxlength="20" placeholder="Имя игрока или ID" autocomplete="off" />
+        <button id="searchBtn" class="secondary-button" type="button">Найти</button>
+      </div>
+      <div id="roomsList" aria-live="polite"></div>
+      <div id="status" role="status" aria-live="polite">Подготовка…</div>
+      <div class="footer-note">КАМЕРА НЕ ЗАПИСЫВАЕТСЯ И НЕ ОТПРАВЛЯЕТСЯ</div>
+    </section>
+  </main>
+
+  <section id="matchView" aria-label="Игровая комната">
+    <header class="scoreboard">
+      <div class="score-card own-score-card">
+        <div id="ownName" class="player-name">Вы</div>
+        <div id="ownScore" class="player-score">100</div>
+        <div class="score-label">ОЧКИ</div>
+      </div>
+      <div class="room-center">
+        <div class="vs-label">ВИРТУАЛЬНАЯ МЕТКА</div>
+        <div id="roomCode" class="room-code"></div>
+      </div>
+      <div class="score-card opponent-score-card">
+        <div id="opponentName" class="player-name">Второй игрок</div>
+        <div id="opponentScore" class="player-score">100</div>
+        <div class="score-label">ОЧКИ</div>
+      </div>
+    </header>
+
+    <div class="camera-caption">ИГРАЙТЕ ТОЛЬКО ПО ВЗАИМНОМУ СОГЛАСИЮ</div>
+    <button id="tagBtn" type="button">ОТПРАВИТЬ<br />МЕТКУ</button>
+    <button id="leaveBtn" class="leave-button" type="button">Выйти</button>
+  </section>
+
+  <div id="hitPrompt" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="promptText">
+    <div class="modal-card">
+      <div class="modal-kicker">ЗАПРОС ОТ ИГРОКА</div>
+      <div id="promptText" class="modal-title">Тебя отметили?</div>
+      <p class="modal-copy">Очки изменятся только после твоего подтверждения.</p>
+      <div class="answer-row">
+        <button id="acceptBtn" class="accept-button" type="button">ДА</button>
+        <button id="declineBtn" class="decline-button" type="button">НЕТ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="endScreen" class="modal-layer" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-kicker">МАТЧ ЗАВЕРШЁН</div>
+      <div id="endText" class="modal-title">ПОБЕДА</div>
+      <button id="backBtn" class="primary-button" type="button">Вернуться в меню</button>
+    </div>
+  </div>
+
+  <div id="disclaimer" class="modal-layer" role="dialog" aria-modal="true">
+    <div class="modal-card disclaimer-card">
+      <div class="modal-kicker">ПЕРЕД ИГРОЙ</div>
+      <div class="modal-title">Это только виртуальная игра</div>
+      <p class="modal-copy">В приложении нет настоящего оружия и физических попаданий. Камера нужна только как локальный фон и не отправляет видео на сервер. Не снимай людей без разрешения, не мешай прохожим и играй только с участниками, которые согласились. Запрос метки всегда можно отклонить.</p>
+      <button id="disclaimerBtn" class="primary-button" type="button">Понятно</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
